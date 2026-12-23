@@ -14,8 +14,8 @@ test('productSlug matches the PJ-221 product_name values', () => {
 });
 
 test('sanitizeCtaText redacts e-mail addresses and collapses whitespace', () => {
-  assert.equal(sanitizeCtaText('Get in touch — hello@welico.com'), 'Get in touch — [email]');
-  assert.equal(sanitizeCtaText('\n  contact@welico.com \n'), '[email]');
+  assert.equal(sanitizeCtaText('Get in touch — mail+business@welico.com'), 'Get in touch — [email]');
+  assert.equal(sanitizeCtaText('\n  mail+contact@welico.com \n'), '[email]');
   assert.equal(sanitizeCtaText('x'.repeat(150)).length, 100);
 });
 
@@ -28,7 +28,7 @@ test('normalizeLocale keeps supported locales and falls back to en', () => {
 
 test('contact_email_click sends topic/method/page_path and no e-mail address', () => {
   const built = buildCtaEvent(
-    link('mailto:hello@welico.com', 'Get in touch — hello@welico.com', {
+    link('mailto:mail+business@welico.com', 'Get in touch — mail+business@welico.com', {
       'data-event': 'contact_email_click',
       'data-cta-id': 'business_partnership_email',
       'data-cta-location': 'page_body',
