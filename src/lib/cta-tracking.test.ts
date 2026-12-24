@@ -26,7 +26,7 @@ test('normalizeLocale keeps supported locales and falls back to en', () => {
   assert.equal(normalizeLocale('pt'), 'en');
 });
 
-test('contact_email_click sends topic/method/page_path and no e-mail address', () => {
+test('contact_email_click sends topic/method/cta_page_path and no e-mail address', () => {
   const built = buildCtaEvent(
     link('mailto:mail+business@welico.com', 'Get in touch — mail+business@welico.com', {
       'data-event': 'contact_email_click',
@@ -45,7 +45,7 @@ test('contact_email_click sends topic/method/page_path and no e-mail address', (
       page_locale: 'ko',
       topic: 'partnership',
       method: 'mailto',
-      page_path: '/ko/business',
+      cta_page_path: '/ko/business',
     },
   ]);
   assert.ok(!JSON.stringify(built).includes('@'));
@@ -75,7 +75,7 @@ test('product_click includes product_name only when set', () => {
   );
   assert.equal(nav?.[0], 'product_click');
   assert.ok(!('product_name' in nav![1]));
-  assert.ok(!('page_path' in nav![1]));
+  assert.ok(!('cta_page_path' in nav![1]));
 });
 
 test('docs_click sends link_url; untracked or unknown events return null', () => {

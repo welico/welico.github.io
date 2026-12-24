@@ -83,7 +83,9 @@ export function buildCtaEvent(
   if (event === 'contact_email_click') {
     params.topic = link.getAttribute('data-topic') ?? '';
     params.method = 'mailto';
-    params.page_path = page.pathname;
+    // Not `page_path`: gtag reserves that name and turns it into the hit's page path, so it
+    // can't be registered as a GA4 custom dimension.
+    params.cta_page_path = page.pathname;
   } else {
     const productName = link.getAttribute('data-product-name');
     if (event === 'product_click' && productName) params.product_name = productName;
