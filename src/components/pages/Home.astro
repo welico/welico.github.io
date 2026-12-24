@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n/strings';
 import { href, type LocaleCode } from '../../i18n/locales';
 import { getProducts } from '../../data/products';
+import { productSlug } from '../../lib/cta-tracking';
 
 interface Props {
   lang: LocaleCode;
@@ -18,7 +19,7 @@ const featured = (await getProducts()).slice(0, 3);
       <h1>{t(lang, 'home.title')}</h1>
       <p class="lead">{t(lang, 'home.lead')}</p>
       <div class="actions">
-        <a class="btn btn-primary" href={href(lang, 'products')}>{t(lang, 'home.cta.products')}</a>
+        <a class="btn btn-primary" href={href(lang, 'products')} data-event="product_click" data-cta-id="home_hero_products" data-cta-location="hero">{t(lang, 'home.cta.products')}</a>
         <a class="btn btn-ghost" href={href(lang, 'business')}>{t(lang, 'home.cta.business')}</a>
       </div>
     </div>
@@ -33,7 +34,16 @@ const featured = (await getProducts()).slice(0, 3);
             <span class="badge">{p.status}</span>
             <h3>{p.name}</h3>
             <p>{p.description}</p>
-            <a class="btn btn-ghost" href={href(lang, 'products')}>{t(lang, 'products.view')}</a>
+            <a
+              class="btn btn-ghost"
+              href={href(lang, 'products')}
+              data-event="product_click"
+              data-cta-id={`home_product_card_${productSlug(p.name)}`}
+              data-cta-location="product_card"
+              data-product-name={productSlug(p.name)}
+            >
+              {t(lang, 'products.view')}
+            </a>
           </div>
         ))}
       </div>
