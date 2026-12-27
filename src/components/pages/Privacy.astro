@@ -1,0 +1,56 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import type { LocaleCode } from '../../i18n/locales';
+
+interface Props { lang: LocaleCode }
+const { lang } = Astro.props;
+---
+
+<LegalLayout lang={lang} path="privacy">
+  <p>This policy explains how Welico LLC ("Welico", "we") handles information when you visit <a href="https://www.welico.com/">welico.com</a> or email us. Individual Welico products may have their own privacy policies.</p>
+
+  <h2>Information we collect</h2>
+  <ul>
+    <li>Analytics and usage data: pages viewed, clicks and other interactions, referring page, browser, device and operating system, language, approximate location derived from IP address, and cookie or similar identifiers.</li>
+    <li>Session information: Microsoft Clarity records how visitors interact with pages (for example scrolling, clicks and pointer movement) as session replays and heatmaps.</li>
+    <li>Server logs: our hosting provider, GitHub Pages, logs visitor IP addresses for security purposes.</li>
+    <li>Email: if you write to us, we receive your email address and anything you include.</li>
+    <li>Preferences: your light or dark theme choice is saved in your browser's local storage. It stays on your device.</li>
+  </ul>
+
+  <p>This website has no user accounts, sign-up forms or payments.</p>
+
+  <h2>How we use information</h2>
+  <p>To operate and secure the website, understand how it is used and improve it, and respond to your messages. We do not sell your personal information.</p>
+
+  <h2>Service providers</h2>
+  <p>We use these providers, which process information under their own terms:</p>
+  <ul>
+    <li>Google Analytics (Google): <a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a></li>
+    <li>Microsoft Clarity (Microsoft): <a href="https://privacy.microsoft.com/privacystatement">https://privacy.microsoft.com/privacystatement</a></li>
+    <li>Cloudflare Web Analytics (Cloudflare): <a href="https://www.cloudflare.com/privacypolicy/">https://www.cloudflare.com/privacypolicy/</a></li>
+    <li>GitHub Pages (GitHub): <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a></li>
+  </ul>
+  <p>We also use an email provider to receive and answer messages. We may disclose information when the law requires it. These providers may process information in the United States and other countries.</p>
+
+  <h2>Cookies and your choices</h2>
+  <p>Google Analytics and Microsoft Clarity set cookies or similar identifiers. You can block or delete cookies in your browser settings. Google offers an opt-out add-on: <a href="https://tools.google.com/dlpage/gaoptout">https://tools.google.com/dlpage/gaoptout</a></p>
+
+  <h2>Do Not Track and third-party tracking</h2>
+  <p>This website does not currently respond to Do Not Track browser signals. Third-party providers listed above may collect information about your online activities over time and across different websites, as described in their policies.</p>
+
+  <h2>Retention</h2>
+  <p>We keep information only as long as needed for the purposes above or as required by law. Analytics data is also subject to each provider's retention periods.</p>
+
+  <h2>Your rights</h2>
+  <p>Depending on where you live, you may have rights to access, correct, delete or receive a copy of your personal information, to object to or restrict its processing, and to complain to a data protection authority. To make a request, or to review or change information you sent us, email <a href="mailto:mail+privacy@welico.com">mail+privacy@welico.com</a>. We may need to verify your request.</p>
+
+  <h2>Children</h2>
+  <p>This website is not directed to children under 13, and we do not knowingly collect their personal information.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>We will post any changes on this page and update the effective date. We will highlight material changes on this page.</p>
+
+  <h2>Contact</h2>
+  <p>Welico LLC — <a href="mailto:mail+privacy@welico.com">mail+privacy@welico.com</a></p>
+</LegalLayout>

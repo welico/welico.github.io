@@ -34,7 +34,7 @@ const en: Dict = {
   'business.p1':
     'Welico is a small product studio. We partner with teams who want focused, well-made tools rather than sprawling platforms.',
   'business.p2': 'Interested in partnering, integrating, or investing? We read every message.',
-  'business.cta': 'Get in touch — hello@welico.com',
+  'business.cta': 'Get in touch — mail@welico.com',
 
   'company.about.title': 'About Welico',
   'company.about.body':
@@ -63,6 +63,8 @@ const en: Dict = {
   'footer.resources': 'Resources',
   'footer.business': 'Business',
   'footer.partnerships': 'Partnerships',
+  'footer.privacy': 'Privacy Policy',
+  'footer.terms': 'Terms of Service',
   'footer.copyright': '© 2026 Welico LLC',
 
   'nav.language': 'Language',

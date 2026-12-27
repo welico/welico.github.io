@@ -127,7 +127,11 @@ const NAV: Array<{ key: string; path: string }> = [
             <a href={href(lang, 'business')}>{t(lang, 'footer.partnerships')}</a>
           </div>
         </div>
-        <div class="footer-bottom"><bdi>{t(lang, 'footer.copyright')}</bdi></div>
+        <div class="footer-bottom">
+          <bdi>{t(lang, 'footer.copyright')}</bdi>
+          <a href={href(lang, 'privacy')}>{t(lang, 'footer.privacy')}</a>
+          <a href={href(lang, 'terms')}>{t(lang, 'footer.terms')}</a>
+        </div>
       </div>
     </footer>
 

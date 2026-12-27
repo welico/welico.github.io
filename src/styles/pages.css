@@ -192,6 +192,15 @@
 .prose > :first-child { margin-block-start: 0; }
 .prose > :last-child { margin-block-end: 0; }
 
+.legal ul { padding-inline-start: 0; }
+.legal li + li { margin-block-start: var(--space-3); }
+.legal a {
+  color: var(--color-blue-ink);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 900px) {
   .page-heading { grid-template-columns: minmax(0, 1fr) 10rem; }
   .product-list .card { grid-template-columns: 32% 1fr; gap: var(--space-4) var(--space-6); }
