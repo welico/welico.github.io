@@ -159,11 +159,14 @@ header.site .bar {
   font-size: 1.5rem;
   letter-spacing: -0.025em;
 }
-.brand img {
-  block-size: 42px;
-  inline-size: auto;
-  border-radius: var(--radius-sm);
-  display: block;
+.brand svg {
+  fill: var(--color-blue-ink);
+}
+.brand .corner {
+  fill: var(--color-accent);
+  stroke: var(--color-accent-text);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 .menu-toggle,
 .menu-toggle[aria-expanded='false'] path:last-child,
@@ -317,20 +320,18 @@ section.surface {
     border-block-start: 1px solid var(--color-border);
   }
 }
-@media (max-width: 520px) {
-  .brand {
-    gap: var(--space-1);
-    font-size: var(--text-lg);
-  }
-  .brand img {
-    inline-size: 32px;
-    block-size: 32px;
-  }
-  button.theme-toggle {
-    padding-inline: var(--space-3);
-  }
-  button.theme-toggle svg {
+@media (max-width: 480px) {
+  .bar > .controls {
     display: none;
+  }
+  nav.main-nav .controls {
+    margin-inline-start: 0;
+    justify-content: space-between;
+    padding-block: var(--space-4) var(--space-2);
+    border-block-start: 1px solid var(--color-border);
+  }
+  nav.main-nav :is(select, button) {
+    min-block-size: 44px;
   }
 }
 .card {

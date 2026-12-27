@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import BrandMark from '../components/BrandMark.astro';
 import { DEFAULT_LOCALE, LOCALES, NON_DEFAULT_LOCALES, href, isRtl, type LocaleCode } from '../i18n/locales';
 import { t } from '../i18n/strings';
 
@@ -70,7 +71,9 @@ const NAV: Array<{ key: string; path: string }> = [
     <header class="site">
       <div class="bar">
         <a href={href(lang, '')} class="brand">
-          <img src="/brand/welico-logo-512.png" alt="" width="20" height="20" />
+          <svg width="35" height="21" viewBox="0 0 52 30" aria-hidden="true" focusable="false">
+            <BrandMark />
+          </svg>
           Welico
         </a>
         <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label={t(lang, 'nav.menu')}>
@@ -159,6 +162,16 @@ const NAV: Array<{ key: string; path: string }> = [
           });
         }
         matchMedia('(max-width: 900px)').addEventListener('change', close);
+
+        const compact = matchMedia('(max-width: 480px)');
+        const nav = document.getElementById('main-nav');
+        const controls = header.querySelector('.controls');
+        function placeControls() {
+          if (compact.matches) nav.append(controls);
+          else nav.after(controls);
+        }
+        compact.addEventListener('change', placeControls);
+        placeControls();
 
         var key = 'welico-theme';
         var root = document.documentElement;
