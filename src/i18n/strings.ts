@@ -7,6 +7,7 @@ type Dict = Record<string, string>;
 // Wireframes - Welico.md Open Items 6/7). Routing for all 9 locales is live today; other
 // locales fall back to English via t() below until their entries are added here.
 const en: Dict = {
+  'nav.menu': 'Menu',
   'nav.products': 'Products',
   'nav.business': 'Business',
   'nav.developers': 'Developers',
@@ -69,7 +70,17 @@ const en: Dict = {
   'theme.dark': 'Dark',
 };
 
-const dictionaries: Partial<Record<LocaleCode, Dict>> = { en };
+const dictionaries: Record<LocaleCode, Dict> = {
+  en,
+  ko: { 'nav.menu': '메뉴' },
+  es: { 'nav.menu': 'Menú' },
+  zh: { 'nav.menu': '菜单' },
+  ja: { 'nav.menu': 'メニュー' },
+  de: { 'nav.menu': 'Menü' },
+  fr: { 'nav.menu': 'Menu' },
+  ar: { 'nav.menu': 'القائمة' },
+  hi: { 'nav.menu': 'मेन्यू' },
+};
 
 export function t(lang: LocaleCode, key: string): string {
   return dictionaries[lang]?.[key] ?? en[key] ?? key;

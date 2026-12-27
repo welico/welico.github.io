@@ -3,40 +3,53 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n/strings';
 import { href, type LocaleCode } from '../../i18n/locales';
 import { getProducts } from '../../data/products';
+import HeroArt from '../HeroArt.astro';
+import ProductArt from '../ProductArt.astro';
+import homeStyles from '../../styles/home.css?inline';
 
 interface Props {
   lang: LocaleCode;
 }
 const { lang } = Astro.props;
+const title = t(lang, 'home.title');
+const emphasis = title.match(/\S+ \S+$/)?.[0] ?? title;
 const featured = (await getProducts()).slice(0, 3);
 ---
 
-<BaseLayout lang={lang} path="" title={`Welico — ${t(lang, 'home.title')}`}>
+<BaseLayout lang={lang} path="" title={`Welico — ${title}`}>
+  <style is:inline set:html={homeStyles} />
   <section class="hero">
+    <canvas aria-hidden="true"></canvas>
     <div class="wrap">
       <span class="eyebrow">{t(lang, 'home.eyebrow')}</span>
-      <h1>{t(lang, 'home.title')}</h1>
-      <p class="lead">{t(lang, 'home.lead')}</p>
+      <h1><bdi>{title.slice(0, -emphasis.length)}<em>{emphasis}</em></bdi></h1>
+      <p class="lead"><bdi>{t(lang, 'home.lead')}</bdi></p>
       <div class="actions">
         <a class="btn btn-primary" href={href(lang, 'products')}>{t(lang, 'home.cta.products')}</a>
         <a class="btn btn-ghost" href={href(lang, 'business')}>{t(lang, 'home.cta.business')}</a>
       </div>
     </div>
+    <HeroArt />
   </section>
-  <section class="surface">
+  <section class="surface featured">
     <div class="wrap">
       <span class="eyebrow">{t(lang, 'home.featured.eyebrow')}</span>
       <h2>{t(lang, 'home.featured.title')}</h2>
       <div class="grid grid-3">
-        {featured.map((p) => (
+        {featured.map((p, index) => (
           <div class="card">
+            <ProductArt index={index} />
             <span class="badge">{p.status}</span>
             <h3>{p.name}</h3>
             <p>{p.description}</p>
             <a class="btn btn-ghost" href={href(lang, 'products')}>{t(lang, 'products.view')}</a>
           </div>
         ))}
+        {!featured.length && [0, 1, 2].map((index) => <ProductArt index={index} />)}
       </div>
     </div>
   </section>
+  <script>
+    import '../../scripts/home';
+  </script>
 </BaseLayout>

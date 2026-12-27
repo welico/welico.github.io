@@ -17,7 +17,7 @@ const { lang } = Astro.props;
       <p>
         {t(lang, 'company.contact.body')}
         {' '}
-        <a href={href(lang, 'business')} style="color:var(--color-accent);">{t(lang, 'nav.business')}</a>
+        <a href={href(lang, 'business')} style="color:var(--color-accent-text);text-decoration:underline;">{t(lang, 'nav.business')}</a>
       </p>
       <a class="btn btn-primary" href="mailto:contact@welico.com">contact@welico.com</a>
     </div>

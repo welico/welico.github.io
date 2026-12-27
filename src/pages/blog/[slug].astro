@@ -23,7 +23,7 @@ const { post, bodyHtml } = Astro.props;
       </span>
       <h1 style="font-size:var(--text-2xl); margin-top:var(--space-2);">{post.title}</h1>
       <div set:html={bodyHtml} />
-      <p><a href="/blog" style="color:var(--color-accent);">&larr; Back to Blog</a></p>
+      <p><a href="/blog" style="color:var(--color-accent-text);text-decoration:underline;">&larr; Back to Blog</a></p>
     </div>
   </section>
 </BaseLayout>

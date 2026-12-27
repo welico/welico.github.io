@@ -1,0 +1,115 @@
+---
+import ProductArt from './ProductArt.astro';
+---
+
+<!-- WI-245 preview only. Remove the switch and unused artwork after selection. -->
+<script is:inline>
+  {
+    const concept = new URLSearchParams(location.search).get('concept');
+    if (concept === 'b' || concept === 'c') document.currentScript.closest('.hero').dataset.concept = concept;
+  }
+</script>
+<div class="hero-art" aria-hidden="true">
+  <svg class="drawing" viewBox="0 0 560 480" fill="none" focusable="false">
+    <defs>
+      <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="var(--color-blue-ink)" />
+        <stop offset="1" stop-color="var(--color-brand-navy)" stop-opacity=".3" />
+      </linearGradient>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+        <path d="M2 0V5" stroke="currentColor" />
+      </pattern>
+    </defs>
+    <circle class="hatch" cx="292" cy="240" r="210" fill="url(#hatch)" opacity=".18" />
+    <g class="guides" stroke="currentColor">
+      <g opacity=".24">
+        <circle cx="280" cy="240" r="210" stroke-dasharray="4 6" />
+        <circle cx="280" cy="240" r="175" />
+        <path d="M15 123H545M15 357H545M78 64V415M482 64V415M280 4V476M45 240H515" />
+        <path d="M25 439L284 41M155 439L414 41M275 439L534 41" />
+      </g>
+      <g opacity=".65">
+        <path d="M69 123h18m-9-9v18M473 123h18m-9-9v18M69 357h18m-9-9v18M473 357h18m-9-9v18" />
+        <circle cx="280" cy="65" r="4" fill="var(--color-background)" />
+        <circle cx="105" cy="240" r="4" fill="var(--color-background)" />
+      </g>
+      <circle cx="455" cy="240" r="5" fill="var(--color-accent)" stroke="none" />
+      <circle cx="280" cy="415" r="5" fill="var(--color-accent)" stroke="none" />
+    </g>
+    <!-- The first three paths of the brand SVG, without the wordmark. -->
+    <g transform="translate(73 120) scale(8)" stroke-width=".12">
+      <path class="corner" d="M15.99,0.394H6.305H5.318c-2.574,0-4.655,2.083-4.655,4.658v0.986v14.006v4.152L11.847,6.992c1.718-2.721,2.738-4.236,3.072-4.546c1.08-0.986,2.519-1.672,4.313-2.052H15.99z" />
+      <path class="back" d="M42.21,0.394c-1.377,0-2.721,0.7-3.491,1.687c-0.231,0.296-1.125,1.501-2.541,3.755L23.414,25.439c-0.777,1.196-1.453,2.076-2.052,2.627c-0.567,0.513-1.516,1.026-2.868,1.54h8.932c1.376,0,2.719-0.7,3.498-1.687c0.224-0.296,1.119-1.501,2.533-3.748L46.229,4.56c0.77-1.198,1.445-2.076,2.045-2.626c0.568-0.516,1.523-1.028,2.867-1.54H42.21z" />
+      <path class="front" d="M25.848,0.394c-1.386,0-2.721,0.7-3.498,1.687c-0.233,0.296-1.121,1.501-2.536,3.755L7.043,25.439c-0.768,1.196-1.453,2.076-2.052,2.627c-0.558,0.513-1.516,1.026-2.86,1.54h8.925c1.383,0,2.721-0.7,3.498-1.687c0.233-0.296,1.119-1.501,2.533-3.748L29.858,4.56c0.77-1.198,1.453-2.076,2.052-2.626c0.561-0.516,1.516-1.028,2.86-1.54H25.848z" />
+    </g>
+  </svg>
+  <div class="tiles">
+    {[0, 1, 2].map(index => <ProductArt index={index} />)}
+  </div>
+</div>
+
+<style is:global>
+  .drawing {
+    display: block;
+    inline-size: 112%;
+    margin-inline: -6%;
+    overflow: visible;
+    fill: none;
+  }
+  .drawing .front, .drawing .back {
+    fill: url(#ink);
+    fill-opacity: .25;
+    stroke: currentColor;
+    stroke-opacity: .5;
+  }
+  .drawing .corner {
+    fill: var(--color-accent);
+    fill-opacity: .34;
+    stroke: var(--color-accent);
+  }
+  .tiles { display: none; }
+
+  /* Exploded mark */
+  [data-concept="b"] .guides { display: none; }
+  [data-concept="b"] .drawing > g > path {
+    transform-box: fill-box;
+    transform-origin: center;
+    fill-opacity: 1;
+    stroke: none;
+  }
+  [data-concept="b"] .corner {
+    transform: translate(-1px, -6px) scale(1.15);
+  }
+  [data-concept="b"] .back {
+    fill: var(--color-brand-navy);
+    transform: translate(3px, calc(5px + var(--progress, 0) * 6px)) scale(1.16);
+    filter: drop-shadow(0 2px 1px rgb(10 28 57 / 20%));
+  }
+  [data-concept="b"] .front {
+    fill: color-mix(in srgb, var(--color-blue-ink) 75%, white);
+    transform: translateY(calc(-2px - var(--progress, 0) * 5px)) scale(calc(1.32 + var(--progress, 0) * .15));
+    filter: drop-shadow(1px 2px 1px rgb(10 28 57 / 30%));
+  }
+  .hero:not([data-concept="b"]) .hatch { display: none; }
+
+  /* Product prints */
+  [data-concept="c"] .drawing { display: none; }
+  [data-concept="c"] .tiles {
+    display: flex;
+    justify-content: center;
+    margin-block: var(--space-12) var(--space-4);
+  }
+  .tiles .product-art {
+    inline-size: 33%;
+    box-shadow: 0 18px 35px -14px rgb(10 28 57 / 28%);
+    border: 3px solid var(--color-background);
+  }
+  .tiles .product-art:first-child { transform: rotate(-9deg) translateY(12%); }
+  .tiles .product-art:nth-child(2) {
+    transform: translateY(calc(var(--progress, 0) * 25%));
+    z-index: 1;
+    margin-inline: -4%;
+  }
+  .tiles .product-art:last-child { transform: rotate(9deg) translateY(12%); }
+  .tiles:dir(rtl) { flex-direction: row-reverse; }
+</style>
