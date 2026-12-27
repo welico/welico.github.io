@@ -16,7 +16,7 @@ const { lang } = Astro.props;
       <h1 style="font-size:var(--text-2xl);">{t(lang, 'business.title')}</h1>
       <p>{t(lang, 'business.p1')}</p>
       <p>{t(lang, 'business.p2')}</p>
-      <a class="btn btn-primary" href="mailto:hello@welico.com">{t(lang, 'business.cta')}</a>
+      <a class="btn btn-primary" href="mailto:mail+business@welico.com" data-event="contact_email_click" data-cta-id="business_partnership_email" data-cta-location="page_body" data-topic="partnership">{t(lang, 'business.cta')}</a>
     </div>
   </section>
 </BaseLayout>

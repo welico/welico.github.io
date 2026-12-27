@@ -77,12 +77,15 @@ const NAV: Array<{ key: string; path: string }> = [
           {NAV.map((item) => (
             <a
               href={href(lang, item.path)}
+              {...(item.path === 'products'
+                ? { 'data-event': 'product_click', 'data-cta-id': 'nav_products', 'data-cta-location': 'nav' }
+                : {})}
               aria-current={path === item.path || (item.path === 'company/about' && path.startsWith('company/')) ? 'page' : undefined}
             >
               {t(lang, item.key)}
             </a>
           ))}
-          <a href="https://docs.welico.com">{t(lang, 'nav.docs')}</a>
+          <a href="https://docs.welico.com" data-event="docs_click" data-cta-id="nav_docs" data-cta-location="nav">{t(lang, 'nav.docs')}</a>
         </nav>
         <div class="controls">
           <select class="lang-switch" aria-label="Language" id="lang-switch">
@@ -108,7 +111,7 @@ const NAV: Array<{ key: string; path: string }> = [
         <div class="footer-grid">
           <div>
             <h4>{t(lang, 'footer.products')}</h4>
-            <a href={href(lang, 'products')}>{t(lang, 'footer.allProducts')}</a>
+            <a href={href(lang, 'products')} data-event="product_click" data-cta-id="footer_all_products" data-cta-location="footer">{t(lang, 'footer.allProducts')}</a>
           </div>
           <div>
             <h4>{t(lang, 'footer.company')}</h4>
@@ -119,7 +122,7 @@ const NAV: Array<{ key: string; path: string }> = [
           <div>
             <h4>{t(lang, 'footer.resources')}</h4>
             <a href={href(lang, 'blog')}>{t(lang, 'blog.eyebrow')}</a>
-            <a href="https://docs.welico.com">{t(lang, 'nav.docs')}</a>
+            <a href="https://docs.welico.com" data-event="docs_click" data-cta-id="footer_docs" data-cta-location="footer">{t(lang, 'nav.docs')}</a>
           </div>
           <div>
             <h4>{t(lang, 'footer.business')}</h4>
@@ -159,6 +162,11 @@ const NAV: Array<{ key: string; path: string }> = [
           });
         }
       })();
+    </script>
+    <script>
+      // PJ-221 GA4 conversion events (contact_email_click / product_click / docs_click).
+      import { initCtaTracking } from '../lib/cta-tracking';
+      initCtaTracking();
     </script>
   </body>
 </html>

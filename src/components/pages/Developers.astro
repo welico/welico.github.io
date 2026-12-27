@@ -15,7 +15,7 @@ const { lang } = Astro.props;
       <span class="eyebrow">{t(lang, 'developers.eyebrow')}</span>
       <h1 style="font-size:var(--text-2xl);">{t(lang, 'developers.title')}</h1>
       <p>{t(lang, 'developers.body')}</p>
-      <a class="btn btn-ghost" href={href(lang, 'products')}>{t(lang, 'home.cta.products')}</a>
+      <a class="btn btn-ghost" href={href(lang, 'products')} data-event="product_click" data-cta-id="developers_products" data-cta-location="page_body">{t(lang, 'home.cta.products')}</a>
     </div>
   </section>
 </BaseLayout>
