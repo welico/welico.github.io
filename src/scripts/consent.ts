@@ -69,7 +69,6 @@ function sync() {
   let choice = null;
   try {
     choice = localStorage.getItem(key);
-    if (choice === 'granted') localStorage.setItem(key, choice);
   } catch {
     choice = null;
   }
