@@ -1,0 +1,39 @@
+---
+interface Props { index: number }
+const { index } = Astro.props;
+const steps = Array.from({ length: 12 }, (_, i) => i);
+---
+
+<svg class="product-art" data-print={index} viewBox="0 0 360 180" aria-hidden="true" focusable="false">
+  {index === 0 && (
+    <g transform="rotate(-32 180 90)">
+      {steps.map(i => (
+        <rect x={84 + i * 8} y={22 + i * 3} width="104" height="104" rx="18"
+          fill="var(--color-brand-navy)" stroke="white" stroke-opacity=".7" />
+      ))}
+      <circle cx="224" cy="107" r="18" fill="var(--color-accent)" />
+    </g>
+  )}
+  {index === 1 && (
+    <g transform="rotate(32 180 90)">
+      {steps.map(i => (
+        <ellipse cx={114 + i * 12} cy="90" rx={56 - i * 3} ry="66"
+          fill="var(--color-accent)" stroke="white" />
+      ))}
+    </g>
+  )}
+  {index === 2 && (
+    <g fill="none" stroke="currentColor" stroke-width="3" transform="translate(0 50)">
+      {steps.map(i => (
+        <path transform={`translate(0 ${i * 7})`} d="M-10 0 Q40 0 85 42 T180 0 T275 -42 T370 0" />
+      ))}
+      <circle cx="127" cy="-7" r="16" fill="var(--color-accent)" stroke="none" />
+    </g>
+  )}
+  {index === 3 && (
+    <g fill="none" stroke="currentColor" stroke-width="3">
+      {steps.map(i => <circle cx={110 + i * 11} cy="90" r="70" />)}
+      <circle cx="235" cy="90" r="20" fill="var(--color-accent)" stroke="none" />
+    </g>
+  )}
+</svg>

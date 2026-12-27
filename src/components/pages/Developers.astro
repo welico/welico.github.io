@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n/strings';
 import { href, type LocaleCode } from '../../i18n/locales';
@@ -10,12 +11,19 @@ const { lang } = Astro.props;
 ---
 
 <BaseLayout lang={lang} path="developers" title={`Developers — Welico`} description={t(lang, 'developers.body')}>
-  <section>
-    <div class="wrap" style="max-width:680px; text-align:center;">
-      <span class="eyebrow">{t(lang, 'developers.eyebrow')}</span>
-      <h1 style="font-size:var(--text-2xl);">{t(lang, 'developers.title')}</h1>
-      <p>{t(lang, 'developers.body')}</p>
+  <section class="wrap interior developer">
+    <PageHeader eyebrow={t(lang, 'developers.eyebrow')} title={t(lang, 'developers.title')}>
+      <p><bdi>{t(lang, 'developers.body')}</bdi></p>
       <a class="btn btn-ghost" href={href(lang, 'products')} data-event="product_click" data-cta-id="developers_products" data-cta-location="page_body">{t(lang, 'home.cta.products')}</a>
-    </div>
+      <svg slot="aside" class="code-art" aria-hidden="true" viewBox="0 0 440 340" fill="none" stroke="currentColor" data-reveal>
+        <g opacity=".25">
+          <circle cx="220" cy="170" r="146" stroke-dasharray="4 6" />
+          <circle cx="220" cy="170" r="116" />
+          <path d="M16 98H424M16 242H424M48 170H392M220 4V336M97 330L306 10M134 330L343 10" />
+        </g>
+        <path d="M150 103L80 170L150 237M290 103L360 170L290 237" stroke-width="19" stroke-linejoin="round" />
+        <path d="M158 263L282 77" stroke="var(--color-accent)" stroke-width="19" />
+      </svg>
+    </PageHeader>
   </section>
 </BaseLayout>

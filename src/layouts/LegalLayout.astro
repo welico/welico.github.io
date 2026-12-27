@@ -1,0 +1,25 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import type { LocaleCode } from '../i18n/locales';
+import { t } from '../i18n/strings';
+
+interface Props {
+  lang: LocaleCode;
+  path: 'privacy' | 'terms';
+}
+
+const { lang, path } = Astro.props;
+const title = t('en', `footer.${path}`);
+---
+
+<BaseLayout lang={lang} path={path} title={`${title} — Welico`}>
+  <article class="wrap interior story" lang="en" dir="ltr">
+    <PageHeader plain title={title}>
+      <p>Effective date: <time datetime="2026-12-27">December 27, 2026</time></p>
+    </PageHeader>
+    <div class="prose legal">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>

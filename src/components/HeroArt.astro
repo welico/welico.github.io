@@ -1,0 +1,53 @@
+---
+import BrandMark from './BrandMark.astro';
+---
+
+<div class="hero-art" aria-hidden="true">
+  <svg class="drawing" viewBox="0 0 560 480" fill="none" focusable="false">
+    <defs>
+      <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="var(--color-blue-ink)" />
+        <stop offset="1" stop-color="var(--color-brand-navy)" stop-opacity=".3" />
+      </linearGradient>
+    </defs>
+    <g stroke="currentColor">
+      <g opacity=".24">
+        <circle cx="280" cy="240" r="210" stroke-dasharray="4 6" />
+        <circle cx="280" cy="240" r="175" />
+        <path d="M15 123H545M15 357H545M78 64V415M482 64V415M280 4V476M45 240H515" />
+        <path d="M25 439L284 41M155 439L414 41M275 439L534 41" />
+      </g>
+      <g opacity=".65">
+        <path d="M69 123h18m-9-9v18M473 123h18m-9-9v18M69 357h18m-9-9v18M473 357h18m-9-9v18" />
+        <circle cx="280" cy="65" r="4" fill="var(--color-background)" />
+        <circle cx="105" cy="240" r="4" fill="var(--color-background)" />
+      </g>
+      <circle cx="455" cy="240" r="5" fill="var(--color-accent)" stroke="none" />
+      <circle cx="280" cy="415" r="5" fill="var(--color-accent)" stroke="none" />
+    </g>
+    <g transform="translate(73 120) scale(8)" stroke-width=".12">
+      <BrandMark />
+    </g>
+  </svg>
+</div>
+
+<style is:global>
+  .drawing {
+    display: block;
+    inline-size: 112%;
+    margin-inline: -6%;
+    overflow: visible;
+    fill: none;
+  }
+  .drawing .stripe {
+    fill: url(#ink);
+    fill-opacity: .25;
+    stroke: currentColor;
+    stroke-opacity: .5;
+  }
+  .drawing .corner {
+    fill: var(--color-accent);
+    fill-opacity: .34;
+    stroke: var(--color-accent);
+  }
+</style>

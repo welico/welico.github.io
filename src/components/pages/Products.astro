@@ -1,4 +1,6 @@
 ---
+import PageHeader from '../../components/PageHeader.astro';
+import ProductArt from '../../components/ProductArt.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n/strings';
 import type { LocaleCode } from '../../i18n/locales';
@@ -12,25 +14,27 @@ const products = await getProducts();
 ---
 
 <BaseLayout lang={lang} path="products" title={`Products — Welico`} description={t(lang, 'products.lead')}>
-  <section>
-    <div class="wrap">
-      <span class="eyebrow">{t(lang, 'products.eyebrow')}</span>
-      <h1 style="font-size:var(--text-2xl);">{t(lang, 'products.title')}</h1>
+  <section class="wrap interior catalog">
+    <PageHeader eyebrow={t(lang, 'products.eyebrow')} title={t(lang, 'products.title')}>
       <p>{t(lang, 'products.lead')}</p>
-      <div class="grid grid-3">
-        {products.map((p) => (
-          <div class="card">
+    </PageHeader>
+    <div class="product-list">
+      {products.map((p, index) => (
+        <article class="card">
+          <ProductArt index={index % 4} />
+          <div>
             <span class="badge">{p.status}</span>
-            <h3>{p.name}</h3>
-            <p>{p.description}</p>
-            {p.url ? (
-              <a class="btn btn-ghost" href={p.url}>{t(lang, 'products.view')} &rarr;</a>
-            ) : (
-              <span class="btn btn-ghost" style="opacity:.6;">{t(lang, 'products.comingSoon')}</span>
-            )}
+            <h2><bdi>{p.name}</bdi></h2>
+            <p><bdi>{p.description}</bdi></p>
           </div>
-        ))}
-      </div>
+          {p.url ? (
+            <a class="btn btn-ghost" href={p.url}>{t(lang, 'products.view')} &rarr;</a>
+          ) : (
+            <span class="btn btn-ghost">{t(lang, 'products.comingSoon')}</span>
+          )}
+        </article>
+      ))}
+      {!products.length && <div class="empty-art" aria-hidden="true" data-reveal><ProductArt index={2} /></div>}
     </div>
   </section>
 </BaseLayout>

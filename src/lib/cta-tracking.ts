@@ -1,8 +1,8 @@
 // PJ-221 conversion events (owner-confirmed draft, 2026-12-23).
 //
 // Links opt in with data attributes; one delegated click listener sends the GA4 event via the
-// gtag() function defined by the existing GA4 snippet in BaseLayout.astro (that snippet is not
-// modified here).
+// gtag() function that scripts/consent.ts defines once the visitor accepts analytics cookies.
+// Without consent there is no gtag(), so nothing is sent.
 //
 //   data-event         contact_email_click | product_click | docs_click
 //   data-cta-id        stable string ID per link

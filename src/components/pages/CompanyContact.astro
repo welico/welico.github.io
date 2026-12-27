@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n/strings';
 import { href, type LocaleCode } from '../../i18n/locales';
@@ -10,16 +11,20 @@ const { lang } = Astro.props;
 ---
 
 <BaseLayout lang={lang} path="company/contact" title={`${t(lang, 'company.contact.title')} — Welico`}>
-  <section>
-    <div class="wrap" style="max-width:720px;">
-      <span class="eyebrow">{t(lang, 'nav.company')}</span>
-      <h1 style="font-size:var(--text-2xl);">{t(lang, 'company.contact.title')}</h1>
-      <p>
-        {t(lang, 'company.contact.body')}
-        {' '}
-        <a href={href(lang, 'business')} style="color:var(--color-accent);">{t(lang, 'nav.business')}</a>
-      </p>
-      <a class="btn btn-primary" href="mailto:mail+contact@welico.com" data-event="contact_email_click" data-cta-id="contact_general_email" data-cta-location="page_body" data-topic="general">mail+contact@welico.com</a>
-    </div>
+  <section class="wrap interior company-split">
+    <PageHeader eyebrow={t(lang, 'nav.company')} title={t(lang, 'company.contact.title')}>
+      <div slot="aside" class="contact" data-reveal>
+        <svg aria-hidden="true" viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="44" height="32" rx="4" />
+          <path d="M3 5L24 21L45 5" stroke="var(--color-accent)" />
+        </svg>
+        <p>
+          {t(lang, 'company.contact.body')}
+          {' '}
+          <a href={href(lang, 'business')} style="color:var(--color-accent-text);text-decoration:underline;">{t(lang, 'nav.business')}</a>
+        </p>
+        <a class="btn btn-primary" href="mailto:mail+contact@welico.com" data-event="contact_email_click" data-cta-id="contact_general_email" data-cta-location="page_body" data-topic="general">mail+contact@welico.com</a>
+      </div>
+    </PageHeader>
   </section>
 </BaseLayout>
