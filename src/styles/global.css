@@ -475,6 +475,7 @@ footer.site {
 }
 .footer-bottom {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-6);
   font-size: var(--text-sm);
@@ -486,6 +487,64 @@ footer.site {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+#cookie-settings {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+#cookie-settings:hover { color: var(--color-text-primary); }
+
+/* Sticky keeps the banner's own space below the footer. */
+#cookie-banner {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: 5;
+  max-block-size: 50vh;
+  overflow: auto;
+  background: var(--color-background);
+  border-block-start: 1px solid var(--color-border);
+  box-shadow: 0 -6px 24px rgb(10 28 57 / 8%);
+  padding: var(--space-4) 0 calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+#cookie-banner:focus-visible { outline-offset: -3px; }
+#cookie-banner .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-8);
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+}
+#cookie-banner p {
+  flex: 1 1 32rem;
+  margin: 0;
+  color: inherit;
+}
+#cookie-banner a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: var(--color-blue-ink);
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.cookie-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  flex: 1 1 16rem;
+}
+.cookie-actions button {
+  font-family: inherit;
+  min-block-size: 44px;
+  padding-inline: var(--space-3);
+}
+.cookie-actions button:hover { background: var(--color-surface); }
 
 .product-art {
   display: block;
