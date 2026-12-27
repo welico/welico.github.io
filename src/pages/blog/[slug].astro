@@ -1,4 +1,5 @@
 ---
+import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedPosts, getPostBlocksHtml } from '../../lib/notion';
 
@@ -16,14 +17,9 @@ const { post, bodyHtml } = Astro.props;
 ---
 
 <BaseLayout lang="en" path={`blog/${post.slug}`} title={`${post.title} — Welico`} alternateLocales={['en']}>
-  <section>
-    <div class="wrap" style="max-width:680px;">
-      <span class="muted" style="font-size:var(--text-sm);">
-        {post.publishedDate ?? ''} {post.tags[0] ? `· ${post.tags[0]}` : ''}
-      </span>
-      <h1 style="font-size:var(--text-2xl); margin-top:var(--space-2);">{post.title}</h1>
-      <div set:html={bodyHtml} />
-      <p><a href="/blog" style="color:var(--color-accent-text);text-decoration:underline;">&larr; Back to Blog</a></p>
-    </div>
-  </section>
+  <article class="wrap interior story">
+    <PageHeader plain eyebrow={[post.publishedDate, post.tags[0]].filter(Boolean).join(' · ')} title={post.title} />
+    <div class="prose" set:html={bodyHtml} />
+    <p data-reveal><a href="/blog" style="color:var(--color-accent-text);text-decoration:underline;">&larr; Back to Blog</a></p>
+  </article>
 </BaseLayout>

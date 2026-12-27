@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Preferences from '../components/Preferences.astro';
 import BrandMark from '../components/BrandMark.astro';
 import { DEFAULT_LOCALE, LOCALES, NON_DEFAULT_LOCALES, href, isRtl, type LocaleCode } from '../i18n/locales';
 import { t } from '../i18n/strings';
@@ -61,8 +62,10 @@ const NAV: Array<{ key: string; path: string }> = [
     <script is:inline>
       // Applied before paint to avoid a flash of the wrong theme.
       (function () {
-        var saved = localStorage.getItem('welico-theme') || 'system';
-        if (saved !== 'system') document.documentElement.setAttribute('data-theme', saved);
+        try {
+          const saved = localStorage.getItem('welico-theme');
+          if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+        } catch { /* Storage is optional. */ }
       })();
     </script>
   </head>
@@ -93,22 +96,7 @@ const NAV: Array<{ key: string; path: string }> = [
           ))}
           <a href="https://docs.welico.com">{t(lang, 'nav.docs')}</a>
         </nav>
-        <div class="controls">
-          <select class="lang-switch" aria-label="Language" id="lang-switch">
-            {LOCALES.map((l) => (
-              <option value={href(l.code, path)} selected={l.code === lang}>
-                {l.label}
-              </option>
-            ))}
-          </select>
-          <button class="theme-toggle" type="button" id="theme-toggle">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-              <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" />
-              <path d="M8 1a7 7 0 0 1 0 14z" />
-            </svg>
-            <span>{t(lang, 'theme.system')}</span>
-          </button>
-        </div>
+        <Preferences lang={lang} path={path} available={hreflangLocales.map(l => l.code)} />
       </div>
     </header>
 
@@ -139,67 +127,12 @@ const NAV: Array<{ key: string; path: string }> = [
             <a href={href(lang, 'business')}>{t(lang, 'footer.partnerships')}</a>
           </div>
         </div>
-        <div class="footer-bottom">{t(lang, 'footer.copyright')}</div>
+        <div class="footer-bottom"><bdi>{t(lang, 'footer.copyright')}</bdi></div>
       </div>
     </footer>
 
-    <script is:inline>
-      (function () {
-        const menu = document.querySelector('.menu-toggle');
-        const header = menu.closest('header');
-        const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
-        const close = () => menu.setAttribute('aria-expanded', 'false');
-        menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(!isOpen())));
-        document.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && isOpen()) {
-            close();
-            menu.focus();
-          }
-        });
-        for (const event of ['focusin', 'click']) {
-          document.addEventListener(event, (e) => {
-            if (!header.contains(e.target)) close();
-          });
-        }
-        matchMedia('(max-width: 900px)').addEventListener('change', close);
-
-        const compact = matchMedia('(max-width: 480px)');
-        const nav = document.getElementById('main-nav');
-        const controls = header.querySelector('.controls');
-        function placeControls() {
-          if (compact.matches) nav.append(controls);
-          else nav.after(controls);
-        }
-        compact.addEventListener('change', placeControls);
-        placeControls();
-
-        var key = 'welico-theme';
-        var root = document.documentElement;
-        var labels = { system: 'Auto', light: 'Light', dark: 'Dark' };
-        function apply(mode) {
-          if (mode === 'system') root.removeAttribute('data-theme');
-          else root.setAttribute('data-theme', mode);
-          var btn = document.getElementById('theme-toggle');
-          if (btn) btn.querySelector('span').textContent = labels[mode];
-        }
-        apply(localStorage.getItem(key) || 'system');
-        var btn = document.getElementById('theme-toggle');
-        if (btn) {
-          btn.addEventListener('click', function () {
-            var order = ['system', 'light', 'dark'];
-            var cur = localStorage.getItem(key) || 'system';
-            var next = order[(order.indexOf(cur) + 1) % order.length];
-            localStorage.setItem(key, next);
-            apply(next);
-          });
-        }
-        var select = document.getElementById('lang-switch');
-        if (select) {
-          select.addEventListener('change', function (e) {
-            window.location.href = e.target.value;
-          });
-        }
-      })();
+    <script>
+      import '../scripts/site';
     </script>
   </body>
 </html>

@@ -1,0 +1,46 @@
+---
+import { LOCALES, href, type LocaleCode } from '../i18n/locales';
+import { t } from '../i18n/strings';
+
+interface Props { lang: LocaleCode; path: string; available: LocaleCode[] }
+const { lang, path, available } = Astro.props;
+const current = LOCALES.find(l => l.code === lang)!;
+const themes = {
+  system: 'M3 4h18v13H3zM12 17v4M8 21h8',
+  light: 'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  dark: 'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
+};
+---
+
+<div class="controls">
+  <details class="picker" name="preferences">
+    <summary aria-label={`${t(lang, 'nav.language')}: ${lang.toUpperCase()} · ${current.label}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+        <path d="M3 12h18" />
+      </svg>
+      <bdi>{lang.toUpperCase()}</bdi>
+    </summary>
+    <div class="choices">
+      {LOCALES.map(l => (
+        <a lang={l.code} hreflang={l.code} href={href(l.code, available.includes(l.code) && path !== '404' ? path : '')}
+          aria-current={l.code === lang ? 'page' : undefined}><bdi>{l.label}</bdi></a>
+      ))}
+    </div>
+  </details>
+  <details class="picker themes" name="preferences">
+    <summary data-label={t(lang, 'nav.theme')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={themes.system} /></svg>
+      <span>{t(lang, 'theme.system')}</span>
+    </summary>
+    <div class="choices">
+      {Object.entries(themes).map(([mode, icon]) => (
+        <button type="button" data-mode={mode} aria-pressed={mode === 'system' ? 'true' : 'false'}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+          <span>{t(lang, 'theme.' + mode)}</span>
+        </button>
+      ))}
+    </div>
+  </details>
+</div>

@@ -4,7 +4,7 @@ const { index } = Astro.props;
 const steps = Array.from({ length: 12 }, (_, i) => i);
 ---
 
-<svg class="product-art" viewBox="0 0 360 180" aria-hidden="true" focusable="false">
+<svg class="product-art" data-print={index} viewBox="0 0 360 180" aria-hidden="true" focusable="false">
   {index === 0 && (
     <g transform="rotate(-32 180 90)">
       {steps.map(i => (
@@ -28,6 +28,12 @@ const steps = Array.from({ length: 12 }, (_, i) => i);
         <path transform={`translate(0 ${i * 7})`} d="M-10 0 Q40 0 85 42 T180 0 T275 -42 T370 0" />
       ))}
       <circle cx="127" cy="-7" r="16" fill="var(--color-accent)" stroke="none" />
+    </g>
+  )}
+  {index === 3 && (
+    <g fill="none" stroke="currentColor" stroke-width="3">
+      {steps.map(i => <circle cx={110 + i * 11} cy="90" r="70" />)}
+      <circle cx="235" cy="90" r="20" fill="var(--color-accent)" stroke="none" />
     </g>
   )}
 </svg>

@@ -1,20 +1,6 @@
 const hero = document.querySelector<HTMLElement>('.hero')!;
 const canvas = hero.querySelector('canvas')!;
 const motion = matchMedia('(min-width: 901px) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-
-function revealSections() {
-  if (reduced.matches) return;
-  const observer = new IntersectionObserver(entries => {
-    for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
-      observer.unobserve(target);
-      target.classList.add('revealed');
-    }
-  });
-  document.querySelectorAll('.featured, .featured .card').forEach(el => observer.observe(el));
-  reduced.addEventListener('change', () => observer.disconnect(), { once: true });
-}
 
 function animateHero() {
   const context = canvas.getContext('2d');
@@ -133,5 +119,4 @@ function animateHero() {
   readColors();
 }
 
-revealSections();
 animateHero();

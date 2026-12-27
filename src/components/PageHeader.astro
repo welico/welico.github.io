@@ -1,0 +1,20 @@
+---
+import HeroArt from './HeroArt.astro';
+import '../styles/pages.css';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  plain?: boolean;
+}
+const { title, eyebrow, plain } = Astro.props;
+---
+
+<header class="page-heading">
+  <div class="page-copy">
+    {eyebrow && <span class="eyebrow"><bdi>{eyebrow}</bdi></span>}
+    <h1><bdi>{title}</bdi></h1>
+    <slot />
+  </div>
+  {!plain && <slot name="aside"><HeroArt /></slot>}
+</header>
