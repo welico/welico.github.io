@@ -17,31 +17,36 @@ const en: Dict = {
   'home.eyebrow': 'Welico',
   'home.title': 'We build products people actually keep using.',
   'home.lead':
-    "A small team shipping focused tools — from note-taking to developer utilities. This is where you can see what we're working on.",
+    "Focused tools, from note-taking to developer utilities. See what we're working on.",
   'home.cta.products': 'See our products',
-  'home.cta.business': 'Work with us',
+  'home.cta.business': 'Partner with us',
   'home.featured.eyebrow': 'Featured',
   'home.featured.title': "What we're building",
 
   'products.eyebrow': 'Products',
   'products.title': "What we're building",
-  'products.lead': 'Only Launched, MVP Ready, and Building products are shown here.',
+  'products.lead': "Products we've released and products we're still building.",
   'products.view': 'Visit product',
-  'products.comingSoon': 'Coming soon',
+  'products.viewRepo': 'View repository',
+  'products.seeAll': 'See all products',
+  'status.launched': 'Released',
+  'status.mvpReady': 'Early version',
+  'status.building': 'In development',
 
   'business.eyebrow': 'Business',
   'business.title': "What we're building, and who we build it with",
   'business.p1':
     'Welico is a small product studio. We partner with teams who want focused, well-made tools rather than sprawling platforms.',
-  'business.p2': 'Interested in partnering, integrating, or investing? We read every message.',
+  'business.p2': 'Interested in partnering, integrating, or investing? Send us an email.',
   'business.cta': 'Get in touch — mail+hello@welico.com',
 
   'company.about.title': 'About Welico',
   'company.about.body':
-    "Welico builds small, focused products. We keep teams lean and ship things we'd want to use ourselves.",
+    "Welico is a small product studio. We build focused products and ship things we'd want to use ourselves.",
   'company.team.title': 'Team',
+  'team.founder': 'Founder',
   'company.contact.title': 'Contact',
-  'company.contact.body': 'General inquiries (not partnerships — see Business):',
+  'company.contact.body': 'General questions go to the address below. For partnerships, see',
 
   'developers.eyebrow': 'Developers',
   'developers.title': 'API reference — coming soon',
@@ -71,6 +76,13 @@ const en: Dict = {
   'cookie.message': 'We use cookies from Google Analytics and Microsoft Clarity to understand how this site is used. Clarity records interactions such as clicks and scrolling.',
   'cookie.accept': 'Accept', 'cookie.reject': 'Reject',
   'cookie.settings': 'Cookie settings',
+
+  'meta.team.description': 'The founder of Welico.',
+  'meta.contact.description': 'Contact Welico with general questions or partnership requests.',
+  'meta.blog.description': 'Welico news and engineering notes.',
+
+  'a11y.skip': 'Skip to content',
+  'a11y.primaryNav': 'Primary',
 
   'nav.language': 'Language',
   'nav.theme': 'Theme',

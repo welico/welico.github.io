@@ -10,14 +10,14 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<BaseLayout lang={lang} path="company/team" title={`${t(lang, 'company.team.title')} — Welico`}>
+<BaseLayout lang={lang} path="company/team" title={`${t(lang, 'company.team.title')} — Welico`} description={t(lang, 'meta.team.description')}>
   <section class="wrap interior company-split">
     <PageHeader eyebrow={t(lang, 'nav.company')} title={t(lang, 'company.team.title')}>
       <div class="card founder" slot="aside">
         <span aria-hidden="true">JL</span>
         <div>
           <h2>Jiho Lee</h2>
-          <p class="muted">Founder</p>
+          <p class="muted">{t(lang, 'team.founder')}</p>
         </div>
       </div>
     </PageHeader>

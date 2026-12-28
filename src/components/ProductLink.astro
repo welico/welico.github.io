@@ -1,0 +1,29 @@
+---
+import type { Product } from '../data/products';
+import type { LocaleCode } from '../i18n/locales';
+import { t } from '../i18n/strings';
+import { productSlug } from '../lib/cta-tracking';
+import { productLinkKey } from '../lib/product-display';
+
+interface Props {
+  lang: LocaleCode;
+  product: Product;
+  /** Prefix of the PJ-221 cta_id, e.g. 'home_product_card'. */
+  ctaPrefix: string;
+}
+const { lang, product, ctaPrefix } = Astro.props;
+const key = productLinkKey(product.url);
+const slug = productSlug(product.name);
+---
+
+{key && (
+  <a
+    class="btn btn-ghost"
+    href={product.url}
+    aria-label={`${t(lang, key)}: ${product.name}`}
+    data-event="product_click"
+    data-cta-id={`${ctaPrefix}_${slug}`}
+    data-cta-location="product_card"
+    data-product-name={slug}
+  >{t(lang, key)}</a>
+)}

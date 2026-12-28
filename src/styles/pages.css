@@ -57,12 +57,6 @@
   margin-block-start: var(--space-3);
   font-size: var(--text-base);
 }
-.product-list span.btn {
-  cursor: default;
-  background: var(--color-surface);
-  border-color: transparent;
-  color: var(--color-text-secondary);
-}
 .empty-art {
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -204,7 +198,7 @@
 @media (max-width: 900px) {
   .page-heading { grid-template-columns: minmax(0, 1fr) 10rem; }
   .product-list .card { grid-template-columns: 32% 1fr; gap: var(--space-4) var(--space-6); }
-  .product-list svg { grid-row: span 2; }
+  .product-list .card:has(.btn) svg { grid-row: span 2; }
   .product-list .btn { justify-self: start; }
   .business-flow { gap: var(--space-6); }
   .business-flow li { gap: var(--space-3); }
@@ -220,7 +214,7 @@
   }
   .catalog .hero-art, .journal .hero-art, .page-heading:has(+ .business-flow) .hero-art { display: none; }
   .page-heading .hero-art, .code-art { inline-size: min(72%, 16rem); margin-inline: auto; }
-  .product-list svg { grid-row: auto; }
+  .product-list .card:has(.btn) svg { grid-row: auto; }
   .business-flow li { padding-block-start: var(--space-6); }
   .business-flow .btn { grid-column: 1 / -1; }
   .contact {

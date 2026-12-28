@@ -9,7 +9,7 @@ const posts = await getPublishedPosts();
 const allTags = [...new Set(posts.flatMap((p) => p.tags))];
 ---
 
-<BaseLayout lang="en" path="blog" title={`Blog — Welico`} alternateLocales={['en']}>
+<BaseLayout lang="en" path="blog" title={`Blog — Welico`} description={t('en', 'meta.blog.description')} alternateLocales={['en']}>
   <section class="wrap interior journal">
     <PageHeader eyebrow={t('en', 'blog.eyebrow')} title={t('en', 'blog.title')} />
     {posts.length === 0 ? (

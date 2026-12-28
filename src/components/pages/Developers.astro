@@ -10,7 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 ---
 
-<BaseLayout lang={lang} path="developers" title={`Developers — Welico`} description={t(lang, 'developers.body')}>
+<BaseLayout lang={lang} path="developers" title={`${t(lang, 'nav.developers')} — Welico`} description={t(lang, 'developers.body')}>
   <section class="wrap interior developer">
     <PageHeader eyebrow={t(lang, 'developers.eyebrow')} title={t(lang, 'developers.title')}>
       <p><bdi>{t(lang, 'developers.body')}</bdi></p>

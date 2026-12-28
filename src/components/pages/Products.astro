@@ -5,6 +5,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n/strings';
 import type { LocaleCode } from '../../i18n/locales';
 import { getProducts } from '../../data/products';
+import ProductLink from '../ProductLink.astro';
+import { STATUS_KEYS } from '../../lib/product-display';
 
 interface Props {
   lang: LocaleCode;
@@ -13,7 +15,7 @@ const { lang } = Astro.props;
 const products = await getProducts();
 ---
 
-<BaseLayout lang={lang} path="products" title={`Products — Welico`} description={t(lang, 'products.lead')}>
+<BaseLayout lang={lang} path="products" title={`${t(lang, 'nav.products')} — Welico`} description={t(lang, 'products.lead')}>
   <section class="wrap interior catalog">
     <PageHeader eyebrow={t(lang, 'products.eyebrow')} title={t(lang, 'products.title')}>
       <p>{t(lang, 'products.lead')}</p>
@@ -23,15 +25,11 @@ const products = await getProducts();
         <article class="card">
           <ProductArt index={index % 4} />
           <div>
-            <span class="badge">{p.status}</span>
+            <span class="badge">{t(lang, STATUS_KEYS[p.status])}</span>
             <h2><bdi>{p.name}</bdi></h2>
             <p><bdi>{p.description}</bdi></p>
           </div>
-          {p.url ? (
-            <a class="btn btn-ghost" href={p.url}>{t(lang, 'products.view')} &rarr;</a>
-          ) : (
-            <span class="btn btn-ghost">{t(lang, 'products.comingSoon')}</span>
-          )}
+          <ProductLink lang={lang} product={p} ctaPrefix="products_list_card" />
         </article>
       ))}
       {!products.length && <div class="empty-art" aria-hidden="true" data-reveal><ProductArt index={2} /></div>}

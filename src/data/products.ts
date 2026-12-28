@@ -1,20 +1,15 @@
 // Synced from the Notion "Products" database (fef6e2a6-f474-461c-b1dc-c1502d2bdf9b) instead
 // of the previous manually curated list. Only Launched / MVP Ready / Building products are
-// eligible for display in that DB, mirrored here via the Status select options.
+// shown; anything else in that DB is dropped below.
 import { notionHeaders, queryNotionDatabaseAll, type NotionPageResult } from '../lib/notion';
+import { isPublicStatus, type ProductStatus } from '../lib/product-display';
 
 export interface Product {
   name: string;
-  status: 'Launched' | 'MVP Ready' | 'Building';
+  status: ProductStatus;
   description: string;
   url: string | null;
 }
-
-export const STATUS_LABEL: Record<Product['status'], string> = {
-  Launched: 'Launched',
-  'MVP Ready': 'MVP Ready',
-  Building: 'Building',
-};
 
 function mapProduct(page: NotionPageResult): Product {
   const props = page.properties;
@@ -38,5 +33,5 @@ export async function getProducts(): Promise<Product[]> {
   const results = await queryNotionDatabaseAll(databaseId, headers, {
     sorts: [{ property: 'Order', direction: 'ascending' }],
   });
-  return results.map(mapProduct);
+  return results.map(mapProduct).filter((p) => isPublicStatus(p.status));
 }
