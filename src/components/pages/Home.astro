@@ -6,7 +6,8 @@ import { getProducts } from '../../data/products';
 import HeroArt from '../HeroArt.astro';
 import ProductArt from '../ProductArt.astro';
 import homeStyles from '../../styles/home.css?inline';
-import { productSlug } from '../../lib/cta-tracking';
+import ProductLink from '../ProductLink.astro';
+import { STATUS_KEYS } from '../../lib/product-display';
 
 interface Props {
   lang: LocaleCode;
@@ -17,7 +18,7 @@ const emphasis = title.match(/\S+ \S+$/)?.[0] ?? title;
 const featured = (await getProducts()).slice(0, 3);
 ---
 
-<BaseLayout lang={lang} path="" title={`Welico — ${title}`}>
+<BaseLayout lang={lang} path="" title={`Welico — ${title}`} description={t(lang, 'home.lead')}>
   <style is:inline set:html={homeStyles} />
   <section class="hero">
     <canvas aria-hidden="true"></canvas>
@@ -40,23 +41,15 @@ const featured = (await getProducts()).slice(0, 3);
         {featured.map((p, index) => (
           <div class="card">
             <ProductArt index={index} />
-            <span class="badge">{p.status}</span>
+            <span class="badge">{t(lang, STATUS_KEYS[p.status])}</span>
             <h3>{p.name}</h3>
             <p>{p.description}</p>
-            <a
-              class="btn btn-ghost"
-              href={href(lang, 'products')}
-              data-event="product_click"
-              data-cta-id={`home_product_card_${productSlug(p.name)}`}
-              data-cta-location="product_card"
-              data-product-name={productSlug(p.name)}
-            >
-              {t(lang, 'products.view')}
-            </a>
+            <ProductLink lang={lang} product={p} ctaPrefix="home_product_card" />
           </div>
         ))}
         {!featured.length && [0, 1, 2].map((index) => <ProductArt index={index} />)}
       </div>
+      <a class="btn btn-ghost see-all" href={href(lang, 'products')} data-event="product_click" data-cta-id="home_featured_all" data-cta-location="page_body">{t(lang, 'products.seeAll')}</a>
     </div>
   </section>
   <script>

@@ -53,7 +53,7 @@ test('contact_email_click sends topic/method/page_path and no e-mail address', (
 
 test('product_click includes product_name only when set', () => {
   const card = buildCtaEvent(
-    link('https://www.welico.com/products', ' Visit product ', {
+    link('https://github.com/welico/agent-speech-claude-code', ' View repository ', {
       'data-event': 'product_click',
       'data-cta-id': 'home_product_card_agent_speech_plugin',
       'data-cta-location': 'product_card',
@@ -62,8 +62,8 @@ test('product_click includes product_name only when set', () => {
     { pathname: '/', locale: 'en' },
   );
   assert.equal(card?.[1].product_name, 'agent_speech_plugin');
-  assert.equal(card?.[1].link_url, 'https://www.welico.com/products');
-  assert.equal(card?.[1].cta_text, 'Visit product');
+  assert.equal(card?.[1].link_url, 'https://github.com/welico/agent-speech-claude-code');
+  assert.equal(card?.[1].cta_text, 'View repository');
 
   const nav = buildCtaEvent(
     link('https://www.welico.com/ja/products', '製品', {
