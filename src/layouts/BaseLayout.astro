@@ -80,7 +80,6 @@ const NAV: Array<{ key: string; path: string }> = [
               {t(lang, item.key)}
             </a>
           ))}
-          <a href="https://docs.welico.com" data-event="docs_click" data-cta-id="nav_docs" data-cta-location="nav">{t(lang, 'nav.docs')}</a>
         </nav>
         <Preferences lang={lang} path={path} available={hreflangLocales.map(l => l.code)} />
       </div>
