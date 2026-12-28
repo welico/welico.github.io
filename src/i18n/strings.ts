@@ -131,7 +131,7 @@ export const dictionaries: Record<LocaleCode, Dict> = {
     'business.cta': '문의하기 — mail+hello@welico.com',
 
     'company.about.title': 'Welico 소개',
-    'company.about.body': 'Welico는 작은 제품 스튜디오입니다. 직접 쓰고 싶은 제품을 만들어 내놓습니다.',
+    'company.about.body': 'Welico는 작은 제품 스튜디오입니다. 목적이 분명하고 직접 쓰고 싶은 제품을 만들어 내놓습니다.',
     'company.team.title': '팀',
 
     'team.founder': '창업자',
