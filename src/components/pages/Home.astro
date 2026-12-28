@@ -14,7 +14,9 @@ interface Props {
 }
 const { lang } = Astro.props;
 const title = t(lang, 'home.title');
-const emphasis = title.match(/\S+ \S+$/)?.[0] ?? title;
+// Emphasize the last two words; titles without spaces (ja, zh) get no emphasis.
+const emphasis = title.match(/\S+ \S+$/)?.[0] ?? '';
+const titleStart = title.slice(0, title.length - emphasis.length);
 const featured = (await getProducts()).slice(0, 3);
 ---
 
@@ -24,7 +26,7 @@ const featured = (await getProducts()).slice(0, 3);
     <canvas aria-hidden="true"></canvas>
     <div class="wrap">
       <span class="eyebrow">{t(lang, 'home.eyebrow')}</span>
-      <h1><bdi>{title.slice(0, -emphasis.length)}<em>{emphasis}</em></bdi></h1>
+      <h1><bdi>{titleStart}{emphasis && <em>{emphasis}</em>}</bdi></h1>
       <p class="lead"><bdi>{t(lang, 'home.lead')}</bdi></p>
       <div class="actions">
         <a class="btn btn-primary" href={href(lang, 'products')} data-event="product_click" data-cta-id="home_hero_products" data-cta-location="hero">{t(lang, 'home.cta.products')}</a>
