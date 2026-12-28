@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Preferences from '../components/Preferences.astro';
-import BrandMark from '../components/BrandMark.astro';
+import Logo from '../components/Logo.astro';
 import { DEFAULT_LOCALE, LOCALES, NON_DEFAULT_LOCALES, href, isRtl, type LocaleCode } from '../i18n/locales';
 import { t } from '../i18n/strings';
 
@@ -59,11 +59,8 @@ const NAV: Array<{ key: string; path: string }> = [
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site">
       <div class="bar">
-        <a href={href(lang, '')} class="brand">
-          <svg width="35" height="21" viewBox="0 0 52 30" aria-hidden="true" focusable="false">
-            <BrandMark />
-          </svg>
-          Welico
+        <a href={href(lang, '')} class="brand" aria-label="Welico">
+          <Logo />
         </a>
         <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label={t(lang, 'nav.menu')}>
           <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">

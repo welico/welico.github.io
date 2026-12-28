@@ -17,6 +17,8 @@
   --color-control-border: color-mix(in srgb, var(--color-text-primary) 56%, var(--color-background));
   --shadow-lift: 0 12px 28px -12px rgb(10 28 57 / 24%);
   --color-brand-navy: #2b497d;
+  --color-logo-accent: #f08231;
+  --color-logo-ink: #2b497d;
 
   --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
     sans-serif;
@@ -52,6 +54,8 @@
     --color-accent-text: var(--color-accent);
     --color-action: var(--color-accent);
     --color-blue-ink: color-mix(in srgb, var(--color-brand-navy) 38%, white);
+    --color-logo-accent: #f09d3c;
+    --color-logo-ink: #5eaed6;
     color-scheme: dark;
   }
 }
@@ -64,6 +68,8 @@
   --color-accent-text: var(--color-accent);
   --color-action: var(--color-accent);
   --color-blue-ink: color-mix(in srgb, var(--color-brand-navy) 38%, white);
+  --color-logo-accent: #f09d3c;
+  --color-logo-ink: #5eaed6;
   color-scheme: dark;
 }
 
@@ -166,20 +172,11 @@ header.site .bar {
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-weight: 700;
-  font-size: 1.5rem;
-  letter-spacing: -0.025em;
+  flex-shrink: 0;
+  min-block-size: 2.4rem;
 }
-.brand svg {
-  fill: var(--color-blue-ink);
-}
-.brand .corner {
-  fill: var(--color-accent);
-  stroke: var(--color-accent-text);
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
+.logo-accent { fill: var(--color-logo-accent); }
+.logo-ink { fill: var(--color-logo-ink); }
 .menu-toggle,
 .menu-toggle[aria-expanded='false'] path:last-child,
 .menu-toggle[aria-expanded='true'] path:first-child {
