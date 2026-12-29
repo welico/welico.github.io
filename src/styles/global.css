@@ -131,6 +131,11 @@ h3 {
   margin: 0 0 var(--space-4);
   font-weight: 700;
 }
+
+/* Break Korean and Japanese lines between words, and keep Hindi vowel signs off the line above. */
+html:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+html:lang(ja) :is(h1, h2) { word-break: auto-phrase; }
+html:lang(hi) :is(h1, h2) { line-height: 1.3; }
 p {
   color: var(--color-text-secondary);
   margin: 0 0 var(--space-4);
