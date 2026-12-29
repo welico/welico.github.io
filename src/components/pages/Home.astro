@@ -20,7 +20,7 @@ const titleStart = title.slice(0, title.length - emphasis.length);
 const featured = (await getProducts()).slice(0, 3);
 ---
 
-<BaseLayout lang={lang} path="" title={`Welico — ${title}`} description={t(lang, 'home.lead')}>
+<BaseLayout lang={lang} path="" title={`Welico — ${title.replaceAll('\u2060', '')}`} description={t(lang, 'home.lead')}>
   <style is:inline set:html={homeStyles} />
   <section class="hero">
     <canvas aria-hidden="true"></canvas>

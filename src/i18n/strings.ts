@@ -251,7 +251,8 @@ export const dictionaries: Record<LocaleCode, Dict> = {
     'nav.company': '公司',
 
     'home.eyebrow': 'Welico',
-    'home.title': '我们打造人们真正会持续使用的产品。',
+    // \u2060 (word joiner) keeps each word on one line; Home.astro removes it from <title>.
+    'home.title': '我\u2060们打\u2060造人\u2060们真\u2060正会持\u2060续使\u2060用的\u2060产\u2060品。',
     'home.lead': '从笔记记录到开发者实用工具，我们专注打造用途明确的工具。看看我们正在做什么。',
     'home.cta.products': '查看产品',
     'home.cta.business': '合作洽谈',
