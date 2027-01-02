@@ -45,7 +45,7 @@ const featured = (await getProducts()).slice(0, 3);
             <ProductArt index={index} />
             <span class="badge">{t(lang, STATUS_KEYS[p.status])}</span>
             <h3>{p.name}</h3>
-            <p>{p.description}</p>
+            <p lang="en">{p.description}</p>
             <ProductLink lang={lang} product={p} ctaPrefix="home_product_card" />
           </div>
         ))}

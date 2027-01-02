@@ -27,7 +27,7 @@ const products = await getProducts();
           <div>
             <span class="badge">{t(lang, STATUS_KEYS[p.status])}</span>
             <h2><bdi>{p.name}</bdi></h2>
-            <p><bdi>{p.description}</bdi></p>
+            <p lang="en"><bdi>{p.description}</bdi></p>
           </div>
           <ProductLink lang={lang} product={p} ctaPrefix="products_list_card" />
         </article>
