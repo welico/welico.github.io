@@ -8,7 +8,7 @@
     "dev": "astro dev",
     "dev stop": "astro dev stop",
     "preview": "astro preview",
-    "test": "node --test src/lib/*.test.ts"
+    "test": "node --test src/lib/*.test.ts tests/*.test.mjs"
   },
   "dependencies": {
     "astro": "^7.4.13"
